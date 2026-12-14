@@ -1,4 +1,5 @@
-package com.DEVOPS-STAR.services;
+
+package com.DEVOPS_STAR.services;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -15,19 +16,20 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @RequestMapping("/employee")
 public class EmployeeService {
 
+    @RequestMapping(value = "/getEmployeeDetails", method = RequestMethod.GET)
+    @ResponseBody
+    String uploadImage(HttpServletRequest request,
+                       HttpServletResponse response,
+                       HttpSession httpSession) throws JSONException {
 
-        @RequestMapping(value = "/getEmployeeDetails", method = RequestMethod.GET)
-        @ResponseBody
-        String uploadImage(HttpServletRequest request, HttpServletResponse response, HttpSession httpSession)
-                        throws JSONException {
+        JSONObject js = new JSONObject();
 
-                JSONObject js = new JSONObject();
-                js.put("Name", "DEVOPS-STAR FUNDA");
-                js.put("Calling Name", "DEVOPS-STAR FUNDA");
-                js.put("DOB", "08-Nov-2011");
-                js.put("Hobbies", "Reading Technical Blogs,Teaching, Helping to Poor People..");
-                js.put("Places he like", "His native place");
+        js.put("Name", "DEVOPS-STAR FUNDA");
+        js.put("Calling Name", "DEVOPS-STAR FUNDA");
+        js.put("DOB", "08-Nov-2011");
+        js.put("Hobbies", "Reading Technical Blogs, Teaching, Helping to Poor People..");
+        js.put("Places he like", "His native place");
 
-                return js.toString();
-}
+        return js.toString();
+    }
 }
