@@ -28,7 +28,7 @@
         <log4j.version>1.2.17</log4j.version>
 
         <!-- SonarQube Configuration -->
-        <sonar.host.url>http://15.207.54.73:8639</sonar.host.url>
+        <sonar.host.url>http://16.4.26.192:9000/</sonar.host.url>
         <sonar.projectKey>maven-web-application-DEVOPS-STARfunda</sonar.projectKey>
         <sonar.projectName>maven-web-application</sonar.projectName>
 
