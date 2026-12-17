@@ -28,9 +28,10 @@
         <log4j.version>1.2.17</log4j.version>
 
         <!-- SonarQube Configuration -->
-        <sonar.host.url>http://16.4.26.192:9000/</sonar.host.url>
+        <sonar.host.url>http://16.4.26.192:9000</sonar.host.url>
         <sonar.projectKey>maven-web-application-DEVOPS-STARfunda</sonar.projectKey>
         <sonar.projectName>maven-web-application</sonar.projectName>
+        <sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
 
         <!-- Encoding -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -52,11 +53,11 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>3.8.1</version>
+            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
 
-        <!-- Servlet API: Only One Declaration -->
+        <!-- Servlet API -->
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
@@ -127,10 +128,9 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.3</version>
+                <version>3.13.0</version>
                 <configuration>
-                    <source>${jdk.version}</source>
-                    <target>${jdk.version}</target>
+                    <release>${jdk.version}</release>
                 </configuration>
             </plugin>
 
@@ -160,9 +160,15 @@
                 </configuration>
             </plugin>
 
+            <!-- SonarQube Maven Plugin -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>5.5.0.6356</version>
+            </plugin>
+
         </plugins>
 
     </build>
 
 </project>
-
